@@ -2,9 +2,21 @@ bs.util.registerNamespace( 'bs.contextMenu' );
 bs.contextMenu._storage = { // eslint-disable-line no-underscore-dangle
 	popups: {}
 };
+/**
+ * Links get their target title as `data-mw-title` attribute from
+ * `mwstake/mediawiki-component-richlinks` (legacy parser and Parsoid).
+ * `data-bs-title` is still set by some BlueSpice specific link builders.
+ *
+ * @param {jQuery} $el
+ * @return {string|null}
+ */
+bs.contextMenu.getTitleFromAnchor = function ( $el ) {
+	return $el.attr( 'data-mw-title' ) || $el.attr( 'data-bs-title' ) || null;
+};
+
 bs.contextMenu.openMenuOn = function ( $el, title ) {
 	if ( !title ) {
-		title = $el.data( 'bs-title' );
+		title = bs.contextMenu.getTitleFromAnchor( $el );
 	}
 	if ( !title ) {
 		return false;
