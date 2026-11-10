@@ -16,6 +16,7 @@
 			"BlueSpiceFoundation": ">= 5.0.0"
 		}
 	},
+	"callback": "mwsInitComponents",
 	"attributes": {
 		"BlueSpiceFoundation": {
 			"Extensions": {
