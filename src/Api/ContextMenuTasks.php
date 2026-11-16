@@ -52,6 +52,8 @@ class ContextMenuTasks extends BSApiTasksBase {
 		}
 
 		$oTitle = Title::newFromText( $oData->title );
+		$this->services->getHookContainer()->run( 'BsContextMenuGetTitle', [ &$oTitle ] );
+		$contextTitle = $this->getContext()->getTitle();
 
 		$itemsObjects = [];
 		$itemFactories = new ExtensionAttributeBasedRegistry( 'BlueSpiceContextMenuItemFactories' );
@@ -70,22 +72,29 @@ class ContextMenuTasks extends BSApiTasksBase {
 		$items = $this->prepareForOuput( $itemsObjects );
 		$this->services->getHookContainer()->run( 'BsContextMenuGetItems', [
 			&$items,
-			$oTitle
+			$oTitle,
+			$contextTitle
 		] );
 
-		$return = $this->returnItems( $oResult, $items );
-		return $return;
+		return $this->returnItems( $oResult, $items, $oTitle );
 	}
 
 	/**
 	 * @param ApiResult &$result
 	 * @param array $items
+	 * @param Title $title
 	 * @return ApiResult
 	 */
-	protected function returnItems( ApiResult &$result, $items ) {
+	protected function returnItems( ApiResult &$result, $items, Title $title ) {
 		$result->addValue( null, 'success', true );
 		$result->addValue( null, 'payload_count', count( $items ) );
-		$result->addValue( null, 'payload', [ 'items' => $items ] );
+		$result->addValue( null, 'payload', [ 'items' => $items, 'title' => [
+			'interwiki' => $title->getInterwiki(),
+			'namespace' => $title->getNamespace(),
+			'dbkey' => $title->getDBkey(),
+			'prefixedText' => $title->getPrefixedText(),
+			'url' => $title->getFullURL()
+		] ] );
 
 		return $result;
 	}
