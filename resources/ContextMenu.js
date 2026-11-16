@@ -35,16 +35,16 @@ bs.contextMenu.ContextMenu.prototype.initialize = function () {
 				if ( response.payload_count === 0 ) {
 					return;
 				}
+				const responseTitle = response.payload.title;
+				this.forTitle = responseTitle.prefixedText;
+
 				items = response.payload.items;
 				items.push( {
 					label: mw.message( 'bs-contextmenu-open-in-new-tab' ).plain(),
 					callback: function () {
-						const title = mw.Title.newFromText( this.forTitle );
-						if ( title ) {
-							// Open url in new tab
-							window.open( title.getUrl() );
-							this.toggle( false );
-						}
+						// Open url in new tab
+						window.open( responseTitle.url );
+						this.toggle( false );
 					}.bind( this ),
 					position: 60,
 					icon: 'newWindow'
