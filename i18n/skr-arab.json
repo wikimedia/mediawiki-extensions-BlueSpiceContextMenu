@@ -1,8 +1,28 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"bs-contextmenu-open-in-new-tab": "نویں ٹیب وچ کھولو"
+	"bs-contextmenu-desc": "وکھو وکھ لنکاں کیتے کانٹیکسٹ مینو ݙیندی ہے",
+	"prefs-contextmenu": "سیاق و سباق آلا مینو",
+	"bs-contextmenu-pref-modus": "کانٹیکسٹ مینو ایں طرح کھولو (موبائل کیتے کائنی):",
+	"bs-contextmenu-pref-modus-just-right-mouse": "ماؤس دا سڄا بٹن دباؤ (CTRL دباوݨ نال براؤزر دا طے شدہ کانٹیکسٹ مینو نظر آسی)",
+	"bs-contextmenu-pref-modus-ctrl-and-right-mouse": "ماؤس دا سڄا بٹن دباؤ تے CTRL وی دبائی رکھو (عام سڄا بٹن براؤزر دا طے شدہ مینو ݙکھیسی)",
+	"bs-contextmenu-page-edit": "صفحہ سودھو",
+	"bs-contextmenu-page-delete": "صفحہ مٹاؤ",
+	"bs-contextmenu-page-move": "صفحہ ٻئی جاہ چاؤ",
+	"bs-contextmenu-page-history": "صفحے دی تریخ ݙیکھو",
+	"bs-contextmenu-page-protect": "صفحہ محفوظ کرو",
+	"bs-contextmenu-page-purge": "کیش صاف کرو تے صفحہ ݙیکھو",
+	"bs-contextmenu-page-info": "صفحے دی معلومات ݙیکھو",
+	"bs-contextmenu-media-reupload": "نواں ورژن چڑھاؤ",
+	"bs-contextmenu-media-view-page": "فائل دی وضاحت آلا صفحہ تے فائل دی تریخ ݙیکھو",
+	"bs-contextmenu-user-mail": "ای میل بھیڄو",
+	"bs-contextmenu-user-talk": "ڳالھ مہاڑ آلے صفحے تے پیغام چھوڑو",
+	"bs-contextmenu-file-download": "فائل لہاؤ",
+	"apihelp-bs-contextmenu-tasks-summary": "کانٹیکسٹ وچ کانٹیکسٹ مینو دیاں شئیں ݙیندی ہے",
+	"bs-contextmenu-open-in-new-tab": "نویں ٹیب وچ کھولو",
+	"bs-contextmenu-no-items": "کُئی کانٹیکسٹ شے موجود کائنی"
 }
