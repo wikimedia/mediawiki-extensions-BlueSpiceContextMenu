@@ -25,7 +25,7 @@ abstract class BaseUserAction extends Base {
 		parent::__construct( $title );
 		if ( $title->getNamespace() === NS_USER ) {
 			$this->targetUser = MediaWikiServices::getInstance()->getUserFactory()
-				->newFromName( $title->getPrefixedDBkey() );
+				->newFromName( $title->getRootText() );
 		}
 	}
 
