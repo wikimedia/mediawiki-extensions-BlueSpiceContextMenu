@@ -3,12 +3,9 @@
 namespace BlueSpice\ContextMenu\MenuItem;
 
 use MediaWiki\Context\IContextSource;
-use MediaWiki\Context\RequestContext;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\SpecialPage\SpecialPage;
-use MediaWiki\User\User;
-use SpecialEmailUser;
 
 class MailUser extends BaseUserAction {
 
@@ -30,14 +27,14 @@ class MailUser extends BaseUserAction {
 	 * @return string String of the URL.
 	 */
 	public function getUrl() {
-		return SpecialPage::getTitleFor( 'Movepage' )->getFullURL() . '/' . $this->title->getFullText();
+		return SpecialPage::getTitleFor( 'Emailuser', $this->targetUser->getName() )->getFullURL();
 	}
 
 	/**
 	 * @return string
 	 */
 	public function getId() {
-		return 'bs-cm-item-move';
+		return 'bs-cm-item-mailuser';
 	}
 
 	/**
@@ -45,32 +42,17 @@ class MailUser extends BaseUserAction {
 	 * @return bool
 	 */
 	public function shouldList( $context ) {
-		if ( $this->targetUser ) {
-			if ( class_exists( '\MediaWiki\Mail\EmailUser' ) ) {
-				// MediaWiki 1.40+ required; required to work on MW 1.43+
-				$emailUser = MediaWikiServices::getInstance()
-					->getEmailUserFactory()
-					->newEmailUser( $this->getUser() );
-				return $emailUser->canSend()->isGood();
-			} else {
-				// Will not work on MW 1.43; to remove once MW 1.40 support is not needed
-				$user = $this->getUser();
-				$eMailPermissioErrors = SpecialEmailUser::getPermissionsError(
-					$user,
-					$context->getCsrfTokenSet()->getToken()->toString()
-				);
-				return $eMailPermissioErrors;
-			}
+		if ( !$this->targetUser || !$this->targetUser->isRegistered() ) {
+			return false;
 		}
-		return false;
-	}
-
-	/**
-	 * @return User
-	 */
-	public function getUser() {
-		$context = RequestContext::getMain();
-		return $context->getUser();
+		if ( !$this->targetUser->canReceiveEmail() ) {
+			return false;
+		}
+		return MediaWikiServices::getInstance()
+			->getEmailUserFactory()
+			->newEmailUser( $context->getAuthority() )
+			->canSend()
+			->isGood();
 	}
 
 }
